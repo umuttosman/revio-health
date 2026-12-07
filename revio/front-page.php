@@ -222,7 +222,19 @@ $points   = revio_t( 'about_points' );
 						</div>
 						<div class="field">
 							<label for="f-phone"><?php revio_e( 'f_phone' ); ?></label>
-							<input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="+44 …">
+							<?php $cc = 'en' === $lang ? 'gb' : 'tr'; $codes = revio_dial_codes(); ?>
+							<div class="tel" data-tel>
+								<button type="button" class="tel-cc" aria-haspopup="listbox" aria-expanded="false" aria-controls="f-cc-panel" data-tel-btn>
+									<span class="flag <?php echo esc_attr( $cc ); ?>" data-tel-flag></span><span data-tel-dial>+<?php echo esc_html( $codes[ $cc ] ); ?></span><?php echo revio_icon( 'chevron' ); // phpcs:ignore ?>
+									<span class="sr-only"><?php revio_e( 'f_cc' ); ?></span>
+								</button>
+								<input type="hidden" name="phone_cc" value="<?php echo esc_attr( $cc ); ?>" data-tel-cc>
+								<input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national">
+								<div class="tel-panel" id="f-cc-panel" hidden data-tel-panel>
+									<input type="search" placeholder="<?php echo esc_attr( revio_t( 'f_cc_search' ) ); ?>" aria-label="<?php echo esc_attr( revio_t( 'f_cc_search' ) ); ?>" role="combobox" aria-expanded="true" aria-controls="f-cc-list" aria-autocomplete="list" autocomplete="off" data-tel-search>
+									<ul class="tel-list" id="f-cc-list" role="listbox" aria-label="<?php echo esc_attr( revio_t( 'f_cc' ) ); ?>" data-tel-list></ul>
+								</div>
+							</div>
 						</div>
 					</div>
 					<div class="field-row">

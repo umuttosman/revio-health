@@ -25,6 +25,7 @@ Link, temayı bu repodan çekip tarayıcıda geçici bir WordPress kurar (ilk a�
 - Bildirim e-postası Özelleştir'deki "Form bildirimlerinin gideceği e-posta" adresine gider. Bu alan boşsa yönetici e-postası kullanılır.
 - Sunucudan e-posta gitmiyorsa bir SMTP eklentisi kurun (ör. WP Mail SMTP).
 - Spam koruması için gizli alan, en kısa doldurma süresi ve IP başına saatte 5 talep sınırı vardır.
+- Telefon alanında bayraklı ülke kodu seçici vardır (edvido-global-fe'deki gibi). Türkçe sayfada varsayılan Türkiye (+90), İngilizce sayfada Birleşik Krallık (+44); üstte TR, GB, DE, NL, BE, FR, IE, US, altında tüm ülkeler alfabetik. Ülke adı veya alan koduyla aranabilir. Numara kayda uluslararası biçimde düşer (07700… → +44 7700…). Alan kodları `revio/inc/dial-codes.php`, bayraklar `revio/assets/img/flags.png`.
 
 ## Metinleri düzenleme
 

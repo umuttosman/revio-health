@@ -51,6 +51,14 @@ function revio_handle_contact() {
 	$name      = sanitize_text_field( isset( $p['name'] ) ? $p['name'] : '' );
 	$email     = sanitize_email( isset( $p['email'] ) ? $p['email'] : '' );
 	$phone     = sanitize_text_field( isset( $p['phone'] ) ? $p['phone'] : '' );
+	// Ülke kodu seçildiyse numara uluslararası biçime çevrilir (+44 7700 …). Zaten + veya 00 ile yazılmışsa olduğu gibi kalır.
+	$cc    = isset( $p['phone_cc'] ) ? strtolower( sanitize_key( $p['phone_cc'] ) ) : '';
+	$codes = revio_dial_codes();
+	if ( $phone && isset( $codes[ $cc ] ) && ! preg_match( '/^(\+|00)/', $phone ) ) {
+		$national = 'it' === $cc ? $phone : preg_replace( '/^0/', '', $phone ); // İtalya'da baştaki 0 numaranın parçasıdır.
+		$phone    = '+' . $codes[ $cc ] . ' ' . $national;
+	}
+
 	$country   = sanitize_text_field( isset( $p['country'] ) ? $p['country'] : '' );
 	$treatment = sanitize_text_field( isset( $p['treatment'] ) ? $p['treatment'] : '' );
 	$travel    = sanitize_text_field( isset( $p['travel'] ) ? $p['travel'] : '' );

@@ -5,7 +5,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'REVIO_VER', '1.4.0' );
+define( 'REVIO_VER', '1.5.0' );
 
 require_once __DIR__ . '/inc/i18n.php';
 require_once __DIR__ . '/inc/customizer.php';
@@ -28,6 +28,16 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_style( 'revio', $uri . '/assets/css/main.css', array(), REVIO_VER );
 	wp_enqueue_script( 'revio', $uri . '/assets/js/main.js', array(), REVIO_VER, array( 'strategy' => 'defer', 'in_footer' => true ) );
 
+	// Telefon alanının ülke kodu seçicisi için veri (ülke adları tarayıcıda Intl.DisplayNames ile yerelleştirilir).
+	if ( revio_is_landing() ) {
+		wp_add_inline_script( 'revio', 'var revioTel=' . wp_json_encode( array(
+			'lang'      => revio_lang(),
+			'codes'     => revio_dial_codes(),
+			'preferred' => array( 'tr', 'gb', 'de', 'nl', 'be', 'fr', 'ie', 'us' ),
+			'empty'     => revio_t( 'f_cc_empty' ),
+		) ) . ';', 'before' );
+	}
+
 	// Tek sayfa: blok kütüphanesi stilleri gereksiz.
 	if ( revio_is_landing() ) {
 		wp_dequeue_style( 'wp-block-library' );
@@ -46,6 +56,17 @@ add_action( 'wp_head', function () {
 		printf( '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url( $base . $f . '.woff2' ) );
 	}
 }, 1 );
+
+/**
+ * Ülke telefon kodları: ISO kodu => alan kodu.
+ */
+function revio_dial_codes() {
+	static $codes = null;
+	if ( null === $codes ) {
+		$codes = require __DIR__ . '/inc/dial-codes.php';
+	}
+	return $codes;
+}
 
 /**
  * Ana sayfa (TR veya EN) görüntüleniyor mu?
@@ -130,6 +151,7 @@ function revio_icon( $name ) {
 		'globe'    => '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
 		'shield'   => '<path d="M12 3 4 6v6c0 4.4 3.4 8.3 8 9 4.6-.7 8-4.6 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
 		'check'    => '<path d="m5 12 4 4L19 6"/>',
+		'chevron'  => '<path d="m6 9 6 6 6-6"/>',
 		'arrow'    => '<path d="M5 12h14M13 6l6 6-6 6"/>',
 		'plus'     => '<path d="M12 5v14M5 12h14"/>',
 		'menu'     => '<path d="M4 7h16M4 12h16M4 17h16"/>',
