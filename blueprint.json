@@ -1,0 +1,14 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "landingPage": "/",
+  "preferredVersions": { "php": "8.2", "wp": "latest" },
+  "steps": [
+    {
+      "step": "installTheme",
+      "themeData": { "resource": "git:directory", "url": "https://github.com/umuttosman/revio-health", "ref": "main", "refType": "branch", "path": "revio" },
+      "options": { "activate": true, "targetFolderName": "revio" }
+    },
+    { "step": "setSiteOptions", "options": { "blogname": "Revio Health Centre", "permalink_structure": "/%postname%/" } },
+    { "step": "runPHP", "code": "<?php require '/wordpress/wp-load.php'; flush_rewrite_rules(); echo 'ok';" }
+  ]
+}
