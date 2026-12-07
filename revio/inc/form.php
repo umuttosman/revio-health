@@ -78,15 +78,15 @@ function revio_handle_contact() {
 	set_transient( $key, $hit + 1, HOUR_IN_SECONDS );
 
 	$rows = array(
-		'Ad soyad'    => $name,
-		'E-posta'     => $email,
-		'Telefon'     => $phone,
-		'Ülke'        => $country,
-		'Tedavi'      => $treatment,
-		'Seyahat'     => $travel,
-		'Dil'         => strtoupper( $lang ),
-		'Açık rıza'   => 'Evet (' . current_time( 'd.m.Y H:i' ) . ')',
-		'Mesaj'       => $message,
+		'Ad soyad'      => $name,
+		'E-posta'       => $email,
+		'Telefon'       => $phone,
+		'Şehir / ülke'  => $country,
+		'Tedavi'        => $treatment,
+		'Tedavi zamanı' => $travel,
+		'Dil'           => strtoupper( $lang ),
+		'Açık rıza'     => 'Evet (' . current_time( 'd.m.Y H:i' ) . ')',
+		'Mesaj'         => $message,
 	);
 	$body = '';
 	foreach ( $rows as $label => $val ) {

@@ -5,7 +5,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'REVIO_VER', '1.5.0' );
+define( 'REVIO_VER', '1.6.0' );
 
 require_once __DIR__ . '/inc/i18n.php';
 require_once __DIR__ . '/inc/customizer.php';
@@ -112,12 +112,8 @@ function revio_img( $name, $class = '', $eager = false ) {
 /**
  * Logo: sağlık artısı ve çevresinde noktalı uçuş rotası. Diş dışı tedavilere de uyar; alt satır (Health Centre) alt markaya göre değişebilir. Renk currentColor.
  */
-function revio_logo_mark() {
-	return '<svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true" fill="currentColor"><rect x="9" y="21.5" width="27" height="10" rx="3.2"/><rect x="17.5" y="13" width="10" height="27" rx="3.2"/><path d="M4.6 37.5C1.8 19 18.5 4.2 39.8 6.4" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-dasharray="0.1 5.4"/><circle cx="42.6" cy="7" r="3.2"/></svg>';
-}
-
 function revio_logo( $class = '' ) {
-	return '<span class="logo ' . esc_attr( $class ) . '">' . revio_logo_mark() . '<span class="logo-text"><b>Revio</b><small>Health Centre</small></span></span>';
+	return '<span class="logo ' . esc_attr( $class ) . '"><img src="' . esc_url( get_template_directory_uri() . '/assets/img/logo.svg?v=' . REVIO_VER ) . '" width="443" height="155" alt="Revio Health Centre"></span>';
 }
 
 // Site simgesi: yönetim panelinde "Site simgesi" seçilmediyse temanın simgeleri kullanılır.

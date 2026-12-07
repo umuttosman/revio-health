@@ -17,7 +17,7 @@ Link, temayı bu repodan çekip tarayıcıda geçici bir WordPress kurar (ilk a�
 2. **Görünüm > Temalar > Yeni ekle > Tema yükle** menüsünden `revio-theme.zip` dosyasını yükleyip etkinleştirin.
 3. **Ayarlar > Kalıcı bağlantılar** ekranında "Yazı adı" seçeneğini işaretleyip kaydedin. `/en/` adresi bu ayarla çalışır.
 4. **Görünüm > Özelleştir > Revio: İletişim ve Yasal Bilgiler** bölümünde telefon, WhatsApp, e-posta, adres, mesul müdür, ruhsat ve Sağlık Turizmi Yetki Belgesi numarasını girin. Boş bırakılan alanlar sitede görünmez.
-5. Logo için **Özelleştir > Site kimliği > Logo** alanını kullanın. Logo yüklenmezse sitede metin logo gösterilir.
+5. Tema, brand kit'teki Revio logosunu ("by ballıpınar" olmadan) kendisi gösterir. Farklı bir logo gerekirse **Özelleştir > Site kimliği > Logo** alanından yüklenebilir.
 
 ## Form
 
@@ -57,4 +57,4 @@ Fotoğraflar `revio/assets/img/` klasöründe durur: `room.jpg`, `consult.jpg`, 
 
 ## Logo ve marka dosyaları
 
-`brand/` klasöründe: `revio-logo-koyu-zemin.png`, `revio-logo-acik-zemin.png`, `revio-mark.svg` ve `revio-mark-lacivert.svg` (yalnız işaret: sağlık artısı + noktalı uçuş rotası), `revio-icon.svg` / `revio-icon-512.png` (uygulama/sosyal medya profil simgesi), `revio-share-tr.jpg` / `revio-share-en.jpg` (1200×630 paylaşım görseli). Tema, site simgesini ve paylaşım görselini kendisi ekler; panelde Görünüm > Özelleştir > Site kimliği altından "Site simgesi" yüklenirse o kullanılır.
+`brand/` klasöründe brand kit'ten (BP_RevioHealthCentre.pdf) çıkarılmış vektör logolar var ("by ballıpınar" olmadan): `revio-logo.svg` (açık zemin), `revio-logo-koyu-zemin.svg`, `revio-logo-gri.svg`, web için sıkı yerleşimli `revio-logo-kompakt-acik-zemin.svg` / `revio-logo-kompakt-koyu-zemin.svg`, yalnız işaret `revio-mark.svg`, PNG'ler `revio-logo-acik-zemin.png` / `revio-logo-koyu-zemin.png` (şeffaf), profil simgesi `revio-icon.svg` / `revio-icon-512.png` ve 1200×630 paylaşım görselleri `revio-share-tr.jpg` / `revio-share-en.jpg`. Tema, site simgesini ve paylaşım görselini kendisi ekler; panelde Görünüm > Özelleştir > Site kimliği altından "Site simgesi" yüklenirse o kullanılır.

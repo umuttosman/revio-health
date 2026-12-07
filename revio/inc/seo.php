@@ -28,7 +28,7 @@ add_action( 'wp_head', function () {
 	echo '<meta property="og:description" content="' . esc_attr( $desc ) . '">' . "\n";
 	echo '<meta property="og:url" content="' . esc_url( $url ) . '">' . "\n";
 	echo '<meta property="og:locale" content="' . esc_attr( revio_t( 'og_locale' ) ) . '">' . "\n";
-	echo '<meta name="theme-color" content="#0b2340">' . "\n";
+	echo '<meta name="theme-color" content="#1a1260">' . "\n";
 	$og = get_template_directory_uri() . '/assets/img/og-' . revio_lang() . '.jpg';
 	echo '<meta property="og:image" content="' . esc_url( $og ) . '">' . "\n";
 	echo '<meta property="og:image:width" content="1200">' . "\n";
@@ -38,9 +38,10 @@ add_action( 'wp_head', function () {
 
 	$schema = array(
 		'@context'  => 'https://schema.org',
-		'@type'     => 'Dentist',
+		'@type'     => 'Organization',
 		'name'      => 'Revio Health Centre',
 		'url'       => revio_url( 'tr' ),
+		'description' => revio_t( 'meta_description' ),
 		'inLanguage' => array( 'tr', 'en' ),
 	);
 	if ( revio_opt( 'phone' ) ) {

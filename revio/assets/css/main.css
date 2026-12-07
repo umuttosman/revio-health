@@ -9,18 +9,18 @@
 	--white: #ffffff;
 	--sand: #f6f1ea;
 	--sand-line: #e6ddcf;
-	--ink: #0b2340;
-	--muted: #4d5a6b;
-	--line: #e2e6ec;
-	--navy: #0b2340;
-	--navy-2: #143259;
-	--navy-3: #071830;
-	--on-navy: #c3d2e6;
-	--turq: #33bdcc;
-	--turq-hover: #63d2de;
-	--turq-ink: #0a6c79;
-	--turq-soft: #dbf1f4;
-	--link: #1d4f8f;
+	--ink: #15134a;
+	--muted: #4f5068;
+	--line: #e3e3ef;
+	--navy: #1a1260;
+	--navy-2: #262085;
+	--navy-3: #0f0c3f;
+	--on-navy: #cdcbf0;
+	--turq: #3fd9c0;
+	--turq-hover: #8de8d3;
+	--turq-ink: #0b6b5d;
+	--turq-soft: #ddf6ef;
+	--link: #2a26b0;
 	--ok: #1f6b45;
 	--err: #a3362a;
 	--sans: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
@@ -29,7 +29,7 @@
 	--r: 16px;
 	--r-sm: 10px;
 	--arch: 400px 400px 18px 18px;
-	--shadow: 0 1px 2px rgba(11, 35, 64, .05), 0 18px 40px -26px rgba(11, 35, 64, .3);
+	--shadow: 0 1px 2px rgba(26, 18, 96, .05), 0 18px 40px -26px rgba(26, 18, 96, .3);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -72,11 +72,8 @@ figure { margin: 0; }
 .header-inner { display: flex; align-items: center; gap: 32px; min-height: 76px; }
 .brand { text-decoration: none; color: var(--white); }
 .brand-logo { max-height: 44px; width: auto; }
-.logo { display: inline-flex; align-items: center; gap: 10px; color: var(--white); }
-.logo-mark { width: 42px; height: 42px; color: var(--turq); flex: none; }
-.logo-text { display: grid; line-height: 1; }
-.logo-text b { font-size: 1.72rem; font-weight: 780; letter-spacing: -.035em; }
-.logo-text small { margin-top: 5px; font-size: 12px; font-weight: 650; letter-spacing: .15em; text-transform: uppercase; color: var(--on-navy); }
+.logo { display: inline-flex; }
+.logo img { display: block; height: 48px; width: auto; }
 .nav { margin-left: auto; display: flex; align-items: center; gap: 28px; }
 .nav ul { display: flex; gap: 26px; }
 .nav a { color: #e4eaf3; text-decoration: none; font-size: .96rem; font-weight: 520; }
@@ -103,10 +100,10 @@ figure { margin: 0; }
 .hero-copy { padding-bottom: clamp(0px, 3vw, 40px); }
 .lead { font-size: 1.16rem; max-width: 54ch; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 34px 0 26px; }
-.hero-note { font-size: .92rem; max-width: 50ch; margin: 0; color: #a3b4cc; }
+.hero-note { font-size: .92rem; max-width: 50ch; margin: 0; color: #acaad6; }
 /* Kemer: üst yarıçap genişliğin yarısı (cqi), çerçeve fotoğrafla aynı merkezli */
 .hero-visual { position: relative; max-width: 450px; justify-self: end; width: 100%; margin: 14px 14px 14px 0; container-type: inline-size; }
-.hero-frame { position: absolute; inset: -14px; border: 1.5px solid rgba(51, 189, 204, .55); border-radius: calc(50cqi + 14px) calc(50cqi + 14px) 30px 30px; pointer-events: none; }
+.hero-frame { position: absolute; inset: -14px; border: 1.5px solid rgba(63, 217, 192, .55); border-radius: calc(50cqi + 14px) calc(50cqi + 14px) 30px 30px; pointer-events: none; }
 .hero-photo { position: relative; z-index: 1; border-radius: 50cqi 50cqi 16px 16px; overflow: hidden; }
 .hero-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 62%; }
 .hero-badge { position: absolute; z-index: 2; left: -32px; bottom: 40px; display: flex; align-items: center; gap: 14px; padding: 12px 18px 12px 12px; border-radius: var(--r); background: var(--white); color: var(--ink); text-decoration: none; font-weight: 680; box-shadow: 0 20px 40px -18px rgba(0, 0, 0, .55); }
@@ -118,7 +115,7 @@ figure { margin: 0; }
 
 /* Hizmet paneli: lacivert ile kum rengi bölümün sınırına oturur */
 .services { background: linear-gradient(var(--navy) 50%, var(--sand) 50%); }
-.services ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); background: var(--white); border-radius: var(--r); box-shadow: 0 24px 48px -28px rgba(11, 35, 64, .45); }
+.services ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); background: var(--white); border-radius: var(--r); box-shadow: 0 24px 48px -28px rgba(26, 18, 96, .45); }
 .services li { display: flex; align-items: center; gap: 12px; padding: 22px 20px; font-size: .93rem; font-weight: 650; line-height: 1.3; }
 .services li + li { border-left: 1px solid var(--line); }
 .svc-icon { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: var(--r-sm); background: var(--navy); color: var(--turq); }
@@ -164,13 +161,13 @@ figure { margin: 0; }
 /* Süreç: numaralı zaman çizelgesi */
 .steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px; }
 .steps li { position: relative; }
-.steps li:not(:last-child)::after { content: ""; position: absolute; top: 22px; left: 58px; right: -20px; height: 2px; background: linear-gradient(90deg, rgba(51, 189, 204, .6), rgba(51, 189, 204, .15)); }
+.steps li:not(:last-child)::after { content: ""; position: absolute; top: 22px; left: 58px; right: -20px; height: 2px; background: linear-gradient(90deg, rgba(63, 217, 192, .6), rgba(63, 217, 192, .15)); }
 .step-num { display: grid; place-items: center; width: 46px; height: 46px; border-radius: var(--r-sm); border: 2px solid var(--turq); color: var(--turq); font-weight: 780; font-size: 1.1rem; margin-bottom: 22px; }
 .steps h3 { font-size: 1.06rem; margin-bottom: .45em; }
 .steps p { margin: 0; color: var(--on-navy); font-size: .94rem; }
 .banner-photo { margin-top: clamp(44px, 5vw, 64px); border-radius: var(--r); overflow: hidden; }
 .banner-photo img { width: 100%; aspect-ratio: 21 / 8; object-fit: cover; }
-.section-navy .note { color: #a3b4cc; }
+.section-navy .note { color: #acaad6; }
 
 .faq-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 88px); align-items: start; }
 .faq-head { position: sticky; top: 116px; }
@@ -198,7 +195,7 @@ figure { margin: 0; }
 .form { display: grid; gap: 18px; align-content: start; padding: clamp(24px, 4vw, 44px); background: var(--white); border-radius: var(--r); border: 1px solid var(--sand-line); box-shadow: var(--shadow); }
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .field label { display: block; font-size: .9rem; font-weight: 650; margin-bottom: 7px; }
-.field input, .field select, .field textarea { width: 100%; font: inherit; font-size: 1rem; color: var(--ink); background: var(--white); border: 1px solid #c9d1dc; border-radius: var(--r-sm); padding: 12px 14px; min-height: 50px; transition: border-color .15s ease-out; }
+.field input, .field select, .field textarea { width: 100%; font: inherit; font-size: 1rem; color: var(--ink); background: var(--white); border: 1px solid #cfcfe0; border-radius: var(--r-sm); padding: 12px 14px; min-height: 50px; transition: border-color .15s ease-out; }
 .field textarea { resize: vertical; min-height: 120px; }
 .field ::placeholder { color: #5f6b7b; opacity: 1; }
 .field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid var(--turq); outline-offset: 0; border-color: var(--turq-ink); }
@@ -228,7 +225,7 @@ figure { margin: 0; }
 
 /* KVKK */
 .modal { width: min(720px, calc(100% - 32px)); max-height: 86vh; padding: 0; border: 0; border-radius: var(--r); background: var(--white); color: var(--ink); }
-.modal::backdrop { background: rgba(7, 24, 48, .65); }
+.modal::backdrop { background: rgba(15, 12, 63, .65); }
 .modal-inner { padding: clamp(24px, 4vw, 44px); position: relative; }
 .modal h2 { font-size: 1.45rem; padding-right: 48px; }
 .modal p { font-size: .96rem; color: var(--muted); }
@@ -256,7 +253,7 @@ figure { margin: 0; }
 	.steps { grid-template-columns: minmax(0, 1fr); gap: 0; max-width: 640px; }
 	.steps li { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 0 20px; padding-bottom: 28px; }
 	.steps li .step-num { grid-row: span 2; margin: 0; }
-	.steps li:not(:last-child)::after { top: 54px; bottom: 6px; left: 22px; right: auto; width: 2px; height: auto; background: rgba(51, 189, 204, .35); }
+	.steps li:not(:last-child)::after { top: 54px; bottom: 6px; left: 22px; right: auto; width: 2px; height: auto; background: rgba(63, 217, 192, .35); }
 }
 @media (max-width: 920px) {
 	.nav-toggle { display: grid; }
@@ -278,8 +275,7 @@ figure { margin: 0; }
 	body { font-size: 16.5px; }
 	.header-inner { min-height: 66px; gap: 12px; }
 	.nav { inset: 66px 0 auto 0; }
-	.logo-mark { width: 38px; height: 38px; }
-	.logo-text b { font-size: 1.5rem; }
+	.logo img { height: 42px; }
 	.actions .btn { width: 100%; }
 	.hero-visual { max-width: calc(100% - 28px); }
 	.facts { grid-template-columns: minmax(0, 1fr); gap: 14px; padding-bottom: 56px; }
@@ -300,13 +296,13 @@ figure { margin: 0; }
 }
 
 /* Telefon: ülke kodu seçici. Bayraklar intl-tel-input sprite'ı (assets/img/flags.png). */
-.tel { position: relative; display: flex; min-height: 50px; padding: 1px; box-shadow: inset 0 0 0 1px #c9d1dc; border-radius: var(--r-sm); }
+.tel { position: relative; display: flex; min-height: 50px; padding: 1px; box-shadow: inset 0 0 0 1px #cfcfe0; border-radius: var(--r-sm); }
 .tel:focus-within { outline: 2px solid var(--turq); box-shadow: inset 0 0 0 1px var(--turq-ink); }
 .field .tel input[type="tel"] { flex: 1; min-width: 0; min-height: 48px; border: 0; border-radius: 0 9px 9px 0; outline: 0; }
 .tel-cc { display: inline-flex; align-items: center; gap: 8px; padding: 0 12px 0 14px; border: 0; background: var(--sand); border-radius: 9px 0 0 9px; font: inherit; font-weight: 600; color: var(--ink); cursor: pointer; }
 .tel-cc .icon { width: 16px; height: 16px; transition: transform .2s; }
 .tel-cc[aria-expanded="true"] .icon { transform: rotate(180deg); }
-.tel-panel { position: absolute; z-index: 20; top: calc(100% + 6px); left: -1px; width: min(360px, calc(100vw - 48px)); background: var(--white); border: 1px solid var(--line); border-radius: var(--r-sm); box-shadow: 0 16px 32px -12px rgba(11, 35, 64, .3); }
+.tel-panel { position: absolute; z-index: 20; top: calc(100% + 6px); left: -1px; width: min(360px, calc(100vw - 48px)); background: var(--white); border: 1px solid var(--line); border-radius: var(--r-sm); box-shadow: 0 16px 32px -12px rgba(26, 18, 96, .3); }
 .field .tel-panel input[type="search"] { min-height: 44px; margin: 0; border: 0; border-bottom: 1px solid var(--line); border-radius: var(--r-sm) var(--r-sm) 0 0; outline: 0; }
 .tel-list { list-style: none; margin: 0; padding: 4px 0; max-height: 280px; overflow-y: auto; }
 .tel-list li { display: flex; align-items: center; gap: 10px; padding: 9px 14px; cursor: pointer; }
